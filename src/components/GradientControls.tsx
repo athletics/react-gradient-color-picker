@@ -2,7 +2,10 @@ import React from 'react'
 import { usePicker } from '../context.js'
 import { formatInputValues, low, high } from '../utils/formatters.js'
 import { controlBtnStyles } from '../styles/styles.js'
-import { InteractiveInput } from '@designbyadrian/react-interactive-input'
+import {
+  DraggableNumberInput,
+  DraggableLabelNumberInput,
+} from 'draggable-number-input'
 
 import TrashIcon, {
   LinearIcon,
@@ -108,8 +111,7 @@ const DegreePicker = () => {
   const { degrees, onChange, value, defaultStyles, pickerIdSuffix } =
     usePicker()
 
-  const handleDegrees = (e: any) => {
-    const newValue = formatInputValues(e.target.value, -360, 360)
+  const handleDegrees = (newValue: number) => {
     const remaining = value.split(/,(.+)/)[1]
     onChange(`linear-gradient(${newValue ?? 0}deg, ${remaining}`)
   }
@@ -135,16 +137,17 @@ const DegreePicker = () => {
           ...defaultStyles.rbgcpDegreeInput,
         }}
       /> */}
-      <InteractiveInput
+      <DraggableNumberInput
         value={Math.max(0, degrees)}
-        onChange={(e: any) => handleDegrees(e)}
-        min={-360}
+        onChange={handleDegrees}
+        min={0}
         max={360}
         step={1}
         style={{
           ...defaultStyles.rbgcpControlInput,
           ...defaultStyles.rbgcpDegreeInput,
         }}
+        disablePointerLock
       />
       <div
         // className="rbgcp-degree-circle-icon"

@@ -13,7 +13,7 @@ import React from 'react';
 import { usePicker } from '../context.js';
 import { formatInputValues, low, high } from '../utils/formatters.js';
 import { controlBtnStyles } from '../styles/styles.js';
-import { InteractiveInput } from '@designbyadrian/react-interactive-input';
+import { DraggableNumberInput, } from 'draggable-number-input';
 import TrashIcon, { LinearIcon, RadialIcon, DegreesIcon, StopIcon, } from './icon.js';
 var GradientType = function () {
     var _a = usePicker(), gradientType = _a.gradientType, onChange = _a.onChange, value = _a.value, defaultStyles = _a.defaultStyles, pickerIdSuffix = _a.pickerIdSuffix;
@@ -54,8 +54,7 @@ var StopPicker = function () {
 };
 var DegreePicker = function () {
     var _a = usePicker(), degrees = _a.degrees, onChange = _a.onChange, value = _a.value, defaultStyles = _a.defaultStyles, pickerIdSuffix = _a.pickerIdSuffix;
-    var handleDegrees = function (e) {
-        var newValue = formatInputValues(e.target.value, -360, 360);
+    var handleDegrees = function (newValue) {
         var remaining = value.split(/,(.+)/)[1];
         onChange("linear-gradient(".concat(newValue !== null && newValue !== void 0 ? newValue : 0, "deg, ").concat(remaining));
     };
@@ -63,7 +62,7 @@ var DegreePicker = function () {
         // className="rbgcp-degree-input-wrap"
         style: __assign(__assign(__assign({}, defaultStyles.rbgcpControlBtnWrapper), defaultStyles.rbgcpControlInputWrap), defaultStyles.rbgcpDegreeInputWrap), id: "rbgcp-degree-input-wrapper".concat(pickerIdSuffix) },
         React.createElement(DegreesIcon, null),
-        React.createElement(InteractiveInput, { value: Math.max(0, degrees), onChange: function (e) { return handleDegrees(e); }, min: -360, max: 360, step: 1, style: __assign(__assign({}, defaultStyles.rbgcpControlInput), defaultStyles.rbgcpDegreeInput) }),
+        React.createElement(DraggableNumberInput, { value: Math.max(0, degrees), onChange: handleDegrees, min: 0, max: 360, step: 1, style: __assign(__assign({}, defaultStyles.rbgcpControlInput), defaultStyles.rbgcpDegreeInput), disablePointerLock: true }),
         React.createElement("div", { 
             // className="rbgcp-degree-circle-icon"
             style: __assign(__assign({}, defaultStyles.rbgcpDegreeIcon), { position: 'absolute', right: degrees > 99 || degrees < -99
